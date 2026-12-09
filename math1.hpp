@@ -10,6 +10,12 @@ extern "C"{
 	bool isev(int x);
 	double getmax(double *arr, int n);
 	double getmin(double *arr, int n);
+	void schange(double *a, double *b);
+	void dmed(double *arr, int begin, int end);
+	int partition(double *arr, int begin, int end);
+	void qsr(double *arr, int begin, int end);
+	void q_sort(double *arr, int n);
+	double median(double *arr, int n);
 #ifdef __cplusplus
 }
 #endif

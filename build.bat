@@ -1,2 +1,2 @@
-g++ -shared -o math1.dll math1.cpp
+g++ -shared math1.cpp -o math1.dll  
 g++ shell.cpp -L. -lmath1 -o shell.exe
