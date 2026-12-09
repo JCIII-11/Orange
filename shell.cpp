@@ -4,7 +4,7 @@
 
 int main(int argc, char const *argv[])
 {
-	printf("This is Power Maths\n");
+	printf("This is Orange\n");
 
 	int ni = 0;
 	int i = 0;
