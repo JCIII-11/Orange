@@ -1,0 +1,7 @@
+math1.hpp contains the function declarations
+math1.cpp contains the functions
+both files creates a shared library 
+
+shell.cpp uses math1
+
+build.bat builds the program for Windows
