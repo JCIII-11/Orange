@@ -26,6 +26,7 @@ int main(int argc, char const *argv[])
 		printf("%f | ",arr1[i]);
 	}
 	printf("\n %f",median(arr1,ni));
+	printf("\n %f",svariance(arr1,ni,av));
 	free(arr1);
 	arr1 = NULL;
 	return 0;
