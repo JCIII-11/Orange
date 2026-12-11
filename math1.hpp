@@ -19,5 +19,6 @@ extern "C"{
 #ifdef __cplusplus
 }
 #endif
+#endif
 
 #include "lstat2.h"
