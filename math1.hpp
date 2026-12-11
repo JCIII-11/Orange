@@ -20,3 +20,4 @@ extern "C"{
 }
 #endif
 #endif
+#include "lstat2.h"
