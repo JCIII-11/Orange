@@ -1,4 +1,4 @@
-#include"math1.hpp"
+#include"libraries/math1.hpp"
 #include<stdlib.h>
 #include<math.h>
 
