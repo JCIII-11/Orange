@@ -1,6 +1,6 @@
 #include<stdio.h>
 #include<stdlib.h>
-#include"libraries/math1.hpp"
+#include"lib/math1.hpp"
 
 int main(int argc, char const *argv[])
 {
