@@ -22,3 +22,4 @@ extern "C"{
 #endif
 
 #include "lstat2.h"
+#include<string.h>

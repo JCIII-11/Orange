@@ -1,33 +1,38 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include"lib/math1.hpp"
+#define MAX_LINE 256
 
+bool process_com(const char* com)
+{
+	if(strcmp(com,"exit") == 0)
+	{
+		printf("leaving orange...\n");
+		return false;
+	}
+	else
+	{
+		printf("!ERROR: command not recognized");
+		return true;
+	}
+}
 int main(int argc, char const *argv[])
 {
-	printf("This is Orange\n");
+	char line[MAX_LINE];
+	bool z = true;
+	while(z)
+	{
+		printf("orange>");
+		fflush(stdout);
 
-	int ni = 0;
-	int i = 0;
-	scanf("%d",&ni);
-	double *arr1 = new double[ni];
-	double av;
-	while(i < ni)
-	{
-		scanf("%lf",&arr1[i]);
-		i++;
+		if(fgets(line,sizeof(line),stdin) == NULL)
+		{
+			printf("\n");
+			break;
+		}
+		line[strcspn(line,"\r\n")] = '\0';
+
+		z = process_com(line);
 	}
-	av = average(arr1,ni);
-	printf("%f \n",av);
-	printf("%f \n", getmax(arr1,ni));
-	printf("%f \n", getmin(arr1,ni));
-	q_sort(arr1,ni);
-	for(i = 0;i < ni;i++)
-	{
-		printf("%f | ",arr1[i]);
-	}
-	printf("\n %f",median(arr1,ni));
-	printf("\n %f",svariance(arr1,ni,av));
-	free(arr1);
-	arr1 = NULL;
 	return 0;
 }
