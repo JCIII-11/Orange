@@ -1,8 +1,12 @@
 #include"math1.hpp"
 #include<stdlib.h>
 #include<math.h>
-
-int factorial(int x){
+/*
+* (C) 2026 Morton Rowell
+*	GNU General Public License
+*/
+int factorial(int x) //gets factorial of x
+{
 	if(x == 0)
 	{
 		return 1;
@@ -11,7 +15,7 @@ int factorial(int x){
 		return x*factorial(x-1);
 	}
 }
-double sum_array(double *arr, int n)
+double sum_array(double *arr, int n) // sum the elements of the array
 {
 	int i = 0;
 	double r = 0;
@@ -22,16 +26,16 @@ double sum_array(double *arr, int n)
 	}
 	return r;
 }
-double average(double *arr, int n){
+double average(double *arr, int n){ //gets the average of the array
 	return sum_array(arr,n) / n;
 }
 
-bool isev(int x){
+bool isev(int x){ // returns true if the number n is even
 	if (x%2 == 0) return true;
 	else return false;
 }
 
-double getmax(double *arr, int n)
+double getmax(double *arr, int n) //gets the maximum element of the array
 {
 	double max = arr[0];
 	int i;
@@ -42,7 +46,7 @@ double getmax(double *arr, int n)
 	return max;
 }
 
-double getmin(double *arr, int n)
+double getmin(double *arr, int n) // gets the minimum element of the array
 {
 	double max = arr[0];
 	int i;
@@ -52,13 +56,13 @@ double getmin(double *arr, int n)
 	}
 	return max;
 }
-void schange(double *a, double *b)
+void schange(double *a, double *b) // swaps the position of two elements in the array
 {
 	double tmp = *a;
 	*a = *b;
 	*b = tmp;
 }
-void dmed(double *arr, int begin, int end)
+void dmed(double *arr, int begin, int end) // gets the pivot for quicksort
 {
 	int mid = begin + (end - begin) / 2;
 
@@ -66,7 +70,7 @@ void dmed(double *arr, int begin, int end)
 	if(arr[end] < arr[begin]) schange(&arr[end],&arr[begin]);
 	if(arr[mid] < arr[end])   schange(&arr[mid],&arr[end]);
 }
-int partition(double *arr, int begin, int end)
+int partition(double *arr, int begin, int end) // creates the partitions for quicksort 
 {
 	dmed(arr, begin, end);
 	double piv = arr[end];
@@ -83,7 +87,7 @@ int partition(double *arr, int begin, int end)
 	schange(&arr[i+1],&arr[end]);
 	return i+1;
 }
-void qsr(double *arr, int begin, int end)
+void qsr(double *arr, int begin, int end) // quicksort
 {
 	while(begin < end)
 	{
@@ -98,12 +102,12 @@ void qsr(double *arr, int begin, int end)
 		}
 	}
 }
-void q_sort(double *arr, int n)
+void q_sort(double *arr, int n) //calls quicksort
 {
 	if(arr == NULL || n < 2) return;
 	qsr(arr, 0, n-1);	
 }
-double median(double *arr, int n)
+double median(double *arr, int n) // gets the median of a sorted array
 {
 	double med;
 	int i;
@@ -117,4 +121,14 @@ double median(double *arr, int n)
 		med = arr[i];
 	}
 	return med;
+}
+double s_sdeviation(double *arr, int n, double a) // gets sample standar deviation
+{
+ 	double v = svariance(arr,n,a);
+ 	return sqrt(v);
+}
+double p_sdeviation(double *arr, int n, double a) // gets poblational standar deviation
+{
+ 	double v = pvariance(arr,n,a);
+ 	return sqrt(v);
 }

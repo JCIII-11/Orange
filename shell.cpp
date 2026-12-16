@@ -1,28 +1,15 @@
-#include<stdio.h>
-#include<stdlib.h>
-#include"lib/math1.hpp"
-#define MAX_LINE 256
-
-bool process_com(const char* com)
-{
-	if(strcmp(com,"exit") == 0)
-	{
-		printf("leaving orange...\n");
-		return false;
-	}
-	else
-	{
-		printf("!ERROR: command not recognized");
-		return true;
-	}
-}
+#include"header.hpp"
+/*
+* (C) 2026 Morton Rowell
+*	GNU General Public License
+*/
 int main(int argc, char const *argv[])
 {
 	char line[MAX_LINE];
 	bool z = true;
 	while(z)
 	{
-		printf("orange>");
+		printf("orange>%c",32);
 		fflush(stdout);
 
 		if(fgets(line,sizeof(line),stdin) == NULL)

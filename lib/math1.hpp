@@ -1,6 +1,9 @@
 #ifndef MATH1_HPP
 #define MATH1_HPP 
-
+/*
+* (C) 2026 Morton Rowell
+*	GNU General Public License
+*/
 #ifdef __cplusplus
 extern "C"{
 #endif
@@ -22,4 +25,3 @@ extern "C"{
 #endif
 
 #include "lstat2.h"
-#include<string.h>
