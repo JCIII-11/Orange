@@ -6,6 +6,7 @@
 int main(int argc, char const *argv[])
 {
 	char line[MAX_LINE];
+	char *tokens[MAX_ARG];
 	bool z = true;
 	while(z)
 	{
@@ -19,7 +20,19 @@ int main(int argc, char const *argv[])
 		}
 		line[strcspn(line,"\r\n")] = '\0';
 
-		z = process_com(line);
+		int n = get_tokens(line,tokens,MAX_ARG);
+		if (n == -2)
+		{
+			printf("!ERROR: missing symbol -> %c\n",34);
+			continue;
+		}
+		if(n == -1)
+		{
+			printf("!ERROR: many arguments\n");
+		}
+		if(n == 0) continue; 
+
+		z = process_com(tokens,n);
 	}
 	return 0;
 }
