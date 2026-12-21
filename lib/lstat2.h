@@ -1,6 +1,6 @@
 /*
-* (C) 2026 Morton Rowell
-*	GNU General Public License
+* (C) 2026 Morton Rowell (JCIII-11)
+*   GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007
 */
 #ifndef LSTAT2_H
 #define LSTAT2_H

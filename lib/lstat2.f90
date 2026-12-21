@@ -2,8 +2,8 @@ module lstat2
 	use iso_c_binding
 contains
 
-! (C) 2026 Morton Rowell
-!	GNU General Public License
+! (C) 2026 Morton Rowell (JCIII-11)
+!   GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007
 
 function svariance(arr,n,a) result(total) bind(c,name="svariance") ! gets the sample variance of an array
 	implicit none

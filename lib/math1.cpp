@@ -2,8 +2,8 @@
 #include<stdlib.h>
 #include<math.h>
 /*
-* (C) 2026 Morton Rowell
-*	GNU General Public License
+* (C) 2026 Morton Rowell (JCIII-11)
+*   GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007
 */
 int factorial(int x) //gets factorial of x
 {

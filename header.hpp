@@ -3,12 +3,13 @@
 #include<stdlib.h>
 #include"lib/math1.hpp"
 /*
-* (C) 2026 Morton Rowell
-*	GNU General Public License
+* (C) 2026 Morton Rowell (JCIII-11)
+*   GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007
 */
 #define MAX_LINE 256
 #define MAX_ARG 16
 
+void matprint(double *A, int n, int m);
 int get_tokens(char *line,char *tokens[],int max_tokens)
 {
 	char *read = line;
@@ -62,6 +63,11 @@ bool process_com(char *com[], int n)
 		printf("leaving orange...\n");
 		return false;
 	}
+	if(strcmp(com[0],"leave") == 0)
+	{
+		printf("leaving orange...\n");
+		return false;
+	}
 	else
 	{
 		printf("!ERROR: command not recognized -> ");
@@ -69,4 +75,15 @@ bool process_com(char *com[], int n)
 		return true;
 	}
 	
+}
+
+void matprint(double *A, int n, int m)
+{
+	int j,i;
+	for (j = 0; j < m; j++){
+        for (i = 0; i < n; i++){
+            printf("%f ",A[i + j*n]);
+        }
+        printf("\n");
+	}
 }

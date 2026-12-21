@@ -1,8 +1,8 @@
 #ifndef MATH1_HPP
 #define MATH1_HPP 
 /*
-* (C) 2026 Morton Rowell
-*	GNU General Public License
+* (C) 2026 Morton Rowell (JCIII-11)
+*   GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007
 */
 #ifdef __cplusplus
 extern "C"{
@@ -25,3 +25,4 @@ extern "C"{
 #endif
 
 #include "lstat2.h"
+#include "lmatrix.h"
