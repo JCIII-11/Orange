@@ -132,9 +132,15 @@ double p_sdeviation(double *arr, int n, double a) // gets poblational standar de
  	double v = pvariance(arr,n,a);
  	return sqrt(v);
 }
-double* create_idm(int n) // creates the identity matrix; returns a pointer to the matrix
+double* new_matrix(int n, int m) // creates a new matrix n files m columns
 {
-	double *ID = (double*)malloc(n*n*sizeof(double));
+	double *A = (double*)malloc(n*m*sizeof(double));
+
+	return A;
+}
+double* new_idm(int n) // creates the identity matrix; returns a pointer to the matrix
+{
+	double *ID = new_matrix(n,n);
 
 	for(int j = 0; j < n; j++){
 		for(int i = 0; i < n; i++){

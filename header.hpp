@@ -64,11 +64,6 @@ bool process_com(char *com[], int n)
 		printf("leaving orange...\n");
 		return false;
 	}
-	if(strcmp(com[0],"test") == 0)
-	{
-		testi();
-		return true;
-	}
 	else
 	{
 		printf("!ERROR: command not recognized -> ");
@@ -87,9 +82,4 @@ void matprint(double *A, int n, int m)
         }
         printf("\n");
 	}
-}
-void testi(){
-	double *I = create_idm(5);
-	matprint(I,5,5);
-	free(I);
 }
