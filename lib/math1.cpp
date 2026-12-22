@@ -132,3 +132,18 @@ double p_sdeviation(double *arr, int n, double a) // gets poblational standar de
  	double v = pvariance(arr,n,a);
  	return sqrt(v);
 }
+double* create_idm(int n) // creates the identity matrix; returns a pointer to the matrix
+{
+	double *ID = (double*)malloc(n*n*sizeof(double));
+
+	for(int j = 0; j < n; j++){
+		for(int i = 0; i < n; i++){
+			ID[i + j*n] = 0;
+		}
+	}
+	for(int j = 0; j < n; j++){
+		ID[j+j*n] = 1;
+	}
+
+	return ID;
+}

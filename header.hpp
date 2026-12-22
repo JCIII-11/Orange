@@ -9,6 +9,7 @@
 #define MAX_LINE 256
 #define MAX_ARG 16
 
+void testi();
 void matprint(double *A, int n, int m);
 int get_tokens(char *line,char *tokens[],int max_tokens)
 {
@@ -58,15 +59,15 @@ int get_tokens(char *line,char *tokens[],int max_tokens)
 
 bool process_com(char *com[], int n)
 {
-	if(strcmp(com[0],"exit") == 0)
+	if(strcmp(com[0],"exit") == 0 || strcmp(com[0],"leave") == 0)
 	{
 		printf("leaving orange...\n");
 		return false;
 	}
-	if(strcmp(com[0],"leave") == 0)
+	if(strcmp(com[0],"test") == 0)
 	{
-		printf("leaving orange...\n");
-		return false;
+		testi();
+		return true;
 	}
 	else
 	{
@@ -86,4 +87,9 @@ void matprint(double *A, int n, int m)
         }
         printf("\n");
 	}
+}
+void testi(){
+	double *I = create_idm(5);
+	matprint(I,5,5);
+	free(I);
 }

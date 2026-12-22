@@ -13,6 +13,8 @@
 extern "C"{
 #endif
 	DLLIMPORT void tmatrix(const double *A, const double *B, int n, int m);
+	DLLIMPORT void matrixm(const double *A, const double *B, const double *C, int n, int k, int m);
+	double* create_idm(int n);
 #ifdef __cplusplus
 }
 #endif

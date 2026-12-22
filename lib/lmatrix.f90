@@ -13,5 +13,13 @@ subroutine tmatrix(A,B,n,m) bind(C, name="tmatrix")
 
 	B = transpose(A)
 
-end subroutine
+end subroutine tmatrix
+
+subroutine matrixm(A,B,C,n,k,m) bind(C, name="matrixm")
+	integer(c_int),value :: n,k,m
+	real(c_double),intent(in):: A(n,k), B(k,m)
+	real(c_double),intent(out):: C(n,m)
+
+	C = matmul(A,B)
+end subroutine matrixm
 end module lmatrix
