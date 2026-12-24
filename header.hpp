@@ -1,7 +1,7 @@
 #include<string.h>
 #include<stdio.h>
 #include<stdlib.h>
-#include"lib/math1.hpp"
+#include"classes.hpp"
 /*
 * (C) 2026 Morton Rowell (JCIII-11)
 *   GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007
@@ -64,6 +64,10 @@ bool process_com(char *com[], int n)
 		printf("leaving orange...\n");
 		return false;
 	}
+	else if(strcmp(com[0],"test") == 0)
+	{
+		testi();
+	}
 	else
 	{
 		printf("!ERROR: command not recognized -> ");
@@ -82,4 +86,10 @@ void matprint(double *A, int n, int m)
         }
         printf("\n");
 	}
+}
+void testi()
+{
+	matrix m1(8,5);
+	m1.initz();
+	matprint(m1.getpointer(),m1.getn(),m1.getm());
 }

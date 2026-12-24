@@ -35,6 +35,17 @@ bool isev(int x){ // returns true if the number n is even
 	else return false;
 }
 
+bool isprime(int n)
+{
+	for(int i = 2;i <= sqrt(n); i++)
+	{
+		if (n%i == 0)
+		{
+			return false;
+		}
+	}
+	return true;
+}
 double getmax(double *arr, int n) //gets the maximum element of the array
 {
 	double max = arr[0];
@@ -56,7 +67,7 @@ double getmin(double *arr, int n) // gets the minimum element of the array
 	}
 	return max;
 }
-void schange(double *a, double *b) // swaps the position of two elements in the array
+void swap(double *a, double *b) // swaps the position of two elements in the array
 {
 	double tmp = *a;
 	*a = *b;
@@ -66,9 +77,9 @@ void dmed(double *arr, int begin, int end) // gets the pivot for quicksort
 {
 	int mid = begin + (end - begin) / 2;
 
-	if(arr[mid] < arr[begin]) schange(&arr[mid],&arr[begin]);
-	if(arr[end] < arr[begin]) schange(&arr[end],&arr[begin]);
-	if(arr[mid] < arr[end])   schange(&arr[mid],&arr[end]);
+	if(arr[mid] < arr[begin]) swap(&arr[mid],&arr[begin]);
+	if(arr[end] < arr[begin]) swap(&arr[end],&arr[begin]);
+	if(arr[mid] < arr[end])   swap(&arr[mid],&arr[end]);
 }
 int partition(double *arr, int begin, int end) // creates the partitions for quicksort 
 {
@@ -81,10 +92,10 @@ int partition(double *arr, int begin, int end) // creates the partitions for qui
 		if(arr[j] <= piv)
 		{
 			i++;
-			schange(&arr[i],&arr[j]);
+			swap(&arr[i],&arr[j]);
 		}
 	}
-	schange(&arr[i+1],&arr[end]);
+	swap(&arr[i+1],&arr[end]);
 	return i+1;
 }
 void qsr(double *arr, int begin, int end) // quicksort

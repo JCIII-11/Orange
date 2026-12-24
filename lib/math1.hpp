@@ -11,6 +11,7 @@ extern "C"{
 	double sum_array(double *arr, int n);
 	double average(double *arr, int n);
 	bool isev(int x);
+	bool isprime(int n);
 	double getmax(double *arr, int n);
 	double getmin(double *arr, int n);
 	void schange(double *a, double *b);
