@@ -1,5 +1,8 @@
 #include"lib/math1.hpp"
-
+/*
+* (C) 2026 Morton Rowell (JCIII-11)
+*   GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007
+*/
 class matrix
 {
 private:

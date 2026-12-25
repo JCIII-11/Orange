@@ -2,6 +2,7 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include"classes.hpp"
+#include<vector>
 /*
 * (C) 2026 Morton Rowell (JCIII-11)
 *   GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007
