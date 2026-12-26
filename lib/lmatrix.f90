@@ -9,7 +9,7 @@ contains
 subroutine tmatrix(A,B,n,m) bind(C, name="tmatrix")
 	integer(c_int),value :: n, m
 	real(c_double),intent(in) :: A(n,m)
-	real(c_double),intent(out) :: B(n,m)
+	real(c_double),intent(out) :: B(m,n)
 
 	B = transpose(A)
 
