@@ -5,6 +5,7 @@
 */
 int main(int argc, char const *argv[])
 {
+	mat.reserve(3);
 	char line[MAX_LINE];
 	char *tokens[MAX_ARG];
 	bool z = true;

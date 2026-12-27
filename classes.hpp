@@ -10,18 +10,20 @@ private:
 	int n;
 	int m;
 public:
-	matrix(int,int);
+	matrix(int,int,char*);
 	~matrix();
 	double* getpointer();
 	void initz();
 	int getn();
 	int getm();	
+	char *name;
 };
 
-matrix::matrix(int _n,int _m)
+matrix::matrix(int _n,int _m,char *_name)
 {
 	n = _n;
 	m = _n;
+	name = _name;
 	A = new_matrix(n,m);
 }
 matrix::~matrix(){

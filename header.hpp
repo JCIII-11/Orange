@@ -10,8 +10,23 @@
 #define MAX_LINE 256
 #define MAX_ARG 16
 
+std::vector<matrix> mat;
+
+void addmat(int n, int m, char name[8]);
 void testi();
 void matprint(double *A, int n, int m);
+
+int isnum(char *text, double *val){
+	char *end;
+	*val = strtod(text,&end);
+	return text != end && *end == '\0';
+}
+int isint(char *text, int *val){
+	char *end;
+	*val = strtod(text,&end);
+	return text != end && *end == '\0';
+}
+
 int get_tokens(char *line,char *tokens[],int max_tokens)
 {
 	char *read = line;
@@ -68,6 +83,23 @@ bool process_com(char *com[], int n)
 	else if(strcmp(com[0],"test") == 0)
 	{
 		testi();
+		return true;
+	}
+	else if(strcmp(com[0],"new") == 0){
+		if(strcmp(com[1],"matrix") == 0){
+			int a,b;
+
+			if(!isint(com[2],&a) || !isint(com[3],&b)){
+				printf("!ERROR: invalid arguments -> ");
+				printf(" %s & %s \n",com[2],com[3]);
+				return true;
+			}
+
+			mat.emplace_back(a,b,com[4]);
+			printf("created new matrix(%d,%d) called %s\n",a,b,com[4]);
+
+			return true;
+		} 
 	}
 	else
 	{
@@ -90,7 +122,14 @@ void matprint(double *A, int n, int m)
 }
 void testi()
 {
-	matrix m1(8,5);
-	m1.initz();
-	matprint(m1.getpointer(),m1.getn(),m1.getm());
+	double *A;
+	int n;
+	int m;
+	for(auto it = mat.begin(); it != mat.end(); ++it)
+	{
+	 	A = it->getpointer();
+	 	n = it->getn();
+	 	m = it->getm();
+	 	if(A != NULL) matprint(A,n,m); 
+	}
 }
