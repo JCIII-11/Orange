@@ -48,3 +48,11 @@ int matrix::getm()
 {
 	return m;
 }
+
+struct numvar{
+	double n;
+	char name[8];
+};
+
+static numvar variables[64];
+static int qvar = 0;

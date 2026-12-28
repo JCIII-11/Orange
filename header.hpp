@@ -2,7 +2,6 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include"classes.hpp"
-#include<vector>
 /*
 * (C) 2026 Morton Rowell (JCIII-11)
 *   GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007
@@ -10,21 +9,34 @@
 #define MAX_LINE 256
 #define MAX_ARG 16
 
-std::vector<matrix> mat;
-
+int search_var(const char *a);
 void addmat(int n, int m, char name[8]);
 void testi();
 void matprint(double *A, int n, int m);
+void command_new(char *com[],int n);
 
 int isnum(char *text, double *val){
 	char *end;
 	*val = strtod(text,&end);
 	return text != end && *end == '\0';
 }
-int isint(char *text, int *val){
-	char *end;
-	*val = strtod(text,&end);
-	return text != end && *end == '\0';
+static int islet(char c)
+{
+	return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_';
+}
+static int isdig(char c)
+{
+	return c >= '0' && c <= '9';
+}
+int valid_name(const char *s){
+	if(!islet(s[0])) return 0;
+	for(int i = 0; s[i] != '\0'; i++){
+		if(!islet(s[i]) && !isdig(s[i])) return 0;
+	}
+	return 1;
+}
+int iskeyword(const char *s){
+	return strcmp(s, "exit") == 0|| strcmp(s, "leave") == 0 || strcmp(s, "new") == 0 || strcmp(s, "var") == 0||strcmp(s, "matrix") == 0;
 }
 
 int get_tokens(char *line,char *tokens[],int max_tokens)
@@ -86,20 +98,8 @@ bool process_com(char *com[], int n)
 		return true;
 	}
 	else if(strcmp(com[0],"new") == 0){
-		if(strcmp(com[1],"matrix") == 0){
-			int a,b;
-
-			if(!isint(com[2],&a) || !isint(com[3],&b)){
-				printf("!ERROR: invalid arguments -> ");
-				printf(" %s & %s \n",com[2],com[3]);
-				return true;
-			}
-
-			mat.emplace_back(a,b,com[4]);
-			printf("created new matrix(%d,%d) called %s\n",a,b,com[4]);
-
-			return true;
-		} 
+		command_new(com,n);
+		return true;
 	}
 	else
 	{
@@ -122,14 +122,36 @@ void matprint(double *A, int n, int m)
 }
 void testi()
 {
-	double *A;
-	int n;
-	int m;
-	for(auto it = mat.begin(); it != mat.end(); ++it)
+	printf("This is orange");
+}
+int search_var(const char *a)
+{
+	for(int i = 0;i < qvar; i++){
+		if(strcmp(variables[i].name, a) == 0) return i;
+	}
+	return -1;
+}
+void command_new(char *com[],int n){
+	if(strcmp(com[1],"var") == 0)
 	{
-	 	A = it->getpointer();
-	 	n = it->getn();
-	 	m = it->getm();
-	 	if(A != NULL) matprint(A,n,m); 
+		if(n != 4) {
+			printf("!ERROR: invalid command \n It must be in form: new var <name> <value>\n");
+			return;
+		}
+		const char *name = com[2];
+		double value;
+
+		if(!valid_name(name)) printf("!ERROR: invalid name -> %s\n",name);
+		else if(strlen(name) >= 8) printf("!ERROR: too long name -> %s\n max 8 characters\n",name);
+		else if(iskeyword(name)) printf("!ERROR: invalid name -> %s\n cannot use keywords as name\n",name);
+		else if(search_var(name) != -1) printf("!ERROR: %s already exist\n",name);
+		else if(!isnum(com[3],&value)) printf("!ERROR: invalid argument -> %s\n",com[3]);
+		else if(qvar >= 64) printf("!ERROR: stack is full\n");
+		else{
+			strcpy(variables[qvar].name, name);
+			variables[qvar].n = value;
+			qvar++;
+			printf("created new variable called %s\n",name);
+		}
 	}
 }

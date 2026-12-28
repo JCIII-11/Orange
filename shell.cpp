@@ -5,10 +5,11 @@
 */
 int main(int argc, char const *argv[])
 {
-	mat.reserve(3);
 	char line[MAX_LINE];
 	char *tokens[MAX_ARG];
 	bool z = true;
+	printf("orange\n");
+	printf("copyright (C) Morton Rowell (JCIII-11) GNU GENERAL PUBLIC LICENSE v3.0\n");
 	while(z)
 	{
 		printf("orange>%c",32);
