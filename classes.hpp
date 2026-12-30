@@ -1,4 +1,6 @@
 #include"lib/math1.hpp"
+#include<string.h>
+#include<stdlib.h>
 /*
 * (C) 2026 Morton Rowell (JCIII-11)
 *   GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007
@@ -6,31 +8,25 @@
 class matrix
 {
 private:
-	double *A;
-	int n;
-	int m;
+
 public:
-	matrix(int,int,char*);
 	~matrix();
-	double* getpointer();
 	void initz();
 	int getn();
 	int getm();	
-	char *name;
+	char name[4];
+	double *A;
+	int n;
+	int m;
+	void create();
 };
 
-matrix::matrix(int _n,int _m,char *_name)
-{
-	n = _n;
-	m = _n;
-	name = _name;
-	A = new_matrix(n,m);
-}
 matrix::~matrix(){
+	free(A);
 }
-double* matrix::getpointer()
+void matrix::create()
 {
-	return A;
+	A = new_matrix(n,m);
 }
 void matrix::initz()
 {
@@ -49,6 +45,27 @@ int matrix::getm()
 	return m;
 }
 
+class dataset
+{
+public:
+	~dataset();
+	char name[4];
+	double *arr;
+	int n;
+	int getn();
+	void create();
+};
+dataset::~dataset()
+{
+	free(arr);
+}
+void dataset::create(){
+	arr = new_array(n);
+}
+int dataset::getn(){ 
+	return n;
+}
+
 struct numvar{
 	double n;
 	char name[8];
@@ -56,3 +73,7 @@ struct numvar{
 
 static numvar variables[64];
 static int qvar = 0;
+static matrix lmatrix[16];
+static int qmat = 0;
+static dataset data[32];
+static int qdset = 0;

@@ -143,6 +143,12 @@ double p_sdeviation(double *arr, int n, double a) // gets poblational standar de
  	double v = pvariance(arr,n,a);
  	return sqrt(v);
 }
+double* new_array(int n) // creates a new array n size n
+{
+	double *arr = (double*)malloc(n*sizeof(double));
+
+	return arr;
+}
 double* new_matrix(int n, int m) // creates a new matrix n files m columns
 {
 	double *A = (double*)malloc(n*m*sizeof(double));

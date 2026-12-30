@@ -20,6 +20,7 @@ extern "C"{
 	void qsr(double *arr, int begin, int end);
 	void q_sort(double *arr, int n);
 	double median(double *arr, int n);
+	double* new_array(int n);
 #ifdef __cplusplus
 }
 #endif

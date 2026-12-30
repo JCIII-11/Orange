@@ -1,6 +1,4 @@
-#include<string.h>
 #include<stdio.h>
-#include<stdlib.h>
 #include"classes.hpp"
 /*
 * (C) 2026 Morton Rowell (JCIII-11)
@@ -14,6 +12,7 @@ void addmat(int n, int m, char name[8]);
 void testi();
 void matprint(double *A, int n, int m);
 void command_new(char *com[],int n);
+void command_set(char *com[],int n);
 
 int isnum(char *text, double *val){
 	char *end;
@@ -101,6 +100,10 @@ bool process_com(char *com[], int n)
 		command_new(com,n);
 		return true;
 	}
+	else if(strcmp(com[0],"set") == 0){
+		command_set(com,n);
+		return true;
+	}
 	else
 	{
 		printf("!ERROR: command not recognized -> ");
@@ -153,5 +156,29 @@ void command_new(char *com[],int n){
 			qvar++;
 			printf("created new variable called %s\n",name);
 		}
+	}
+	if (strcmp(com[1],"dataset") == 0)
+	{
+		if (n != 4)
+		{
+			printf("!ERROR: invalid command \n It must be in form: new dataset <name> <value>\n");
+			return;
+		}
+	}
+}
+void command_set(char *com[],int n){
+	if (n != 3)
+	{
+		printf("!ERROR: invalid command \n It must be in form: set <name> <var>\n");
+		return;
+	}
+	int index = search_var(com[1]);
+	double value;
+
+	if(index == -1) printf("!ERROR: variable '%s' don't exist\n", com[1]);
+	else if(!isnum(com[2],&value)) printf("!ERROR: invalid argument -> %s\n",com[2]);
+	else{
+		variables[index].n = value;
+		printf("value of %s set to %f\n",com[1],value);
 	}
 }
